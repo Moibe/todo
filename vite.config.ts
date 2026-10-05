@@ -3,10 +3,11 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-	// Puerto propio de dev: evita colisionar con la PWA de heich-gi instalada en
-	// localhost:5173 (una PWA se liga a su origen = host+puerto; en otro puerto el
-	// navegador ya no ofrece "Abrir en la app").
-	server: { port: 5180 },
+	// Mismo puerto que en el droplet (pm2 en 127.0.0.1:3500 detrás de nginx, admin.moibe.me), para
+	// que local y prod coincidan; y propio, para no compartir origin con la PWA de heich-gi (una PWA
+	// se liga a host+puerto). strictPort: falla en vez de brincar a otro puerto en silencio.
+	server: { port: 3500, strictPort: true },
+	preview: { port: 3500, strictPort: true },
 	plugins: [
 		sveltekit({
 			compilerOptions: {
