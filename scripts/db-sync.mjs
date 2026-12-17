@@ -14,7 +14,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, copyFileSync, rmSync } from 'node:fs';
 
-const REMOTE = process.env.TODO_SSH ?? 'root@165.22.53.200';
+const REMOTE = process.env.TODO_SSH ?? 'root@129.212.154.247';
 const REMOTE_DIR = process.env.TODO_REMOTE_DIR ?? '~/code/todo';
 const PM2_NAME = process.env.TODO_PM2 ?? 'todo';
 
